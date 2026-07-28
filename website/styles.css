@@ -1168,6 +1168,20 @@ code {
   color: var(--ink-soft);
   margin: 0 0 8px;
 }
+.dl-checksums {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.dl-checksums .dl-note {
+  margin: 0;
+}
+.dl-checksums code {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 .dl-steps {
   display: grid;
   gap: 10px;

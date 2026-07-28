@@ -8,15 +8,15 @@ The repository uses the MIT License. A university, college, company, student, or
 
 The licence grants broad software rights but provides the software without warranty. It does not create a support obligation, service-level agreement, certification, partnership, or endorsement.
 
-## Terms reconciliation required
+## Public terms model
 
-The current public `website/terms.html` contains restrictions on redistributing and distributing modified builds. Those restrictions should not be presented as limits on rights already granted by the repository's MIT License. Before institutional publication, legal counsel should revise the public terms so they clearly distinguish:
+The public `website/terms.html` preserves rights already granted by the repository's MIT License and distinguishes:
 
 - MIT rights in the source code and substantial software copies;
 - conditions for using official KadamOne binaries, hosted services, payment features, or support;
 - trademark and endorsement rules for the KadamOne name, logo, and official-release identity.
 
-The website was deployed unchanged for the present technical preview. Treat its current software-licence wording as a publication blocker until it is reconciled with the MIT License.
+Institution-specific terms should preserve the same distinction and receive qualified legal review before adoption.
 
 ## Institution-branded publication
 

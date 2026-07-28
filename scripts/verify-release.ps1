@@ -18,8 +18,15 @@ foreach ($file in $required) {
 $expected = ((Get-Content -LiteralPath (Join-Path $folder "checksums.sha256") -First 1) -split "\s+")[0]
 $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $folder "KadamOne-Setup-x64.exe")).Hash
 if ($actual -ine $expected) { throw "Installer checksum does not match." }
-$installerVersion = (Get-Item -LiteralPath (Join-Path $folder "KadamOne-Setup-x64.exe")).VersionInfo.ProductVersion
+$installerInfo = (Get-Item -LiteralPath (Join-Path $folder "KadamOne-Setup-x64.exe")).VersionInfo
+$installerVersion = $installerInfo.ProductVersion
 if ($installerVersion -ne $Version) { throw "Installer product version is $installerVersion, expected $Version." }
+if ($installerInfo.ProductName -ne "KadamOne") {
+    throw "Installer product name is $($installerInfo.ProductName), expected KadamOne."
+}
+if ($installerInfo.FileDescription -ne "KadamOne") {
+    throw "Installer description is $($installerInfo.FileDescription), expected KadamOne."
+}
 if ((Get-Content -Raw -LiteralPath (Join-Path $folder "VERSION.txt")).Trim() -ne $Version) { throw "VERSION.txt does not match." }
 $zip = Join-Path $repoRoot "releases\$name.zip"
 if (-not (Test-Path -LiteralPath $zip)) { throw "Release ZIP is missing." }

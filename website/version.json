@@ -1,16 +1,19 @@
 {
   "version": "1.2.0",
-  "url": "https://kadamone.in/download",
-  "notes": "Renamed to KadamOne, added the Android build, animated interface, Pro licensing and update checking.",
+  "url": "https://kadamone.vercel.app/#download",
+  "sha256": "78026c64e8767d29e339e63d100c60c21982aaa02dcb2afea250987afa265cc8",
+  "notes": "KadamOne 1.2.0 beta for Windows x64 and Android arm64.",
   "mandatory": false,
   "platforms": {
     "windows-x64": {
       "file": "KadamOne-v1.2.0-win-x64.zip",
-      "sha256": "publish-the-checksum-here"
+      "url": "https://github.com/XaaneAPI/Kadam/releases/download/v1.2.0/KadamOne-v1.2.0-win-x64.zip",
+      "sha256": "78026c64e8767d29e339e63d100c60c21982aaa02dcb2afea250987afa265cc8"
     },
     "android-arm64": {
       "file": "KadamOne-v1.2.0-android-arm64.apk",
-      "sha256": "publish-the-checksum-here"
+      "url": "https://github.com/XaaneAPI/Kadam/releases/download/v1.2.0/KadamOne-v1.2.0-android-arm64.apk",
+      "sha256": "3d1698c54f8a7f5986bbf3f756813501f9839b6e138d7073a2f1e3af1e154491"
     }
   }
 }

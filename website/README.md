@@ -30,15 +30,19 @@ Any static host works, because the output _is_ the source. There is nothing to b
 
 ### Wiring up the download button
 
-The download button has no URL until a release is published. Set one by adding the
-attribute to the `<html>` element in `index.html`:
+The download buttons read platform-specific URLs from the `<html>` element in
+`index.html`:
 
 ```html
-<html lang="en" data-download-url="https://example.com/KadamOne-v1.2.0-win-x64.zip"></html>
+<html
+  lang="en"
+  data-download-url-windows="https://example.com/KadamOne-v1.2.0-win-x64.zip"
+  data-download-url-android="https://example.com/KadamOne-v1.2.0-android-arm64.apk"
+></html>
 ```
 
-Until that attribute exists the button explains where to get the file instead of
-appearing broken.
+If a platform attribute is missing, that button explains that its release is not
+published instead of silently navigating nowhere.
 
 ## Design
 

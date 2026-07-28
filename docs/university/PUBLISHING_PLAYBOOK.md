@@ -34,7 +34,7 @@ Deploy the static `website/` folder. Before public launch:
 
 - configure real Windows/Android download URLs and checksums;
 - resolve the Android availability wording;
-- reconcile the current redistribution restrictions in `website/terms.html` with the repository's MIT License;
+- confirm that public terms continue to preserve MIT rights while separating trademark and hosted-service conditions;
 - replace placeholder support/contact language;
 - publish institution-approved privacy, terms, accessibility, and vulnerability pages;
 - add a domain and HTTPS;

@@ -38,8 +38,11 @@ if (-not $SkipChecks) {
 & npm.cmd run tauri build -- --bundles nsis
 if ($LASTEXITCODE -ne 0) { throw "Windows application build failed." }
 
-$installer = Get-ChildItem -LiteralPath "src-tauri\target\release\bundle\nsis" -Filter "*_$($version)_x64-setup.exe" | Select-Object -First 1
-if (-not $installer) { throw "Tauri completed but no NSIS setup executable was found." }
+$installerPath = Join-Path $repoRoot "src-tauri\target\release\bundle\nsis\KadamOne_$($version)_x64-setup.exe"
+if (-not (Test-Path -LiteralPath $installerPath)) {
+    throw "Tauri completed but the expected KadamOne NSIS setup executable was not found: $installerPath"
+}
+$installer = Get-Item -LiteralPath $installerPath
 
 if (Test-Path -LiteralPath $releaseDir) {
     Remove-Item -LiteralPath $releaseDir -Recurse -Force

@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  data-download-url-windows="https://github.com/XaaneAPI/Kadam/releases/download/v1.2.0/KadamOne-v1.2.0-win-x64.zip"
+  data-download-url-android="https://github.com/XaaneAPI/Kadam/releases/download/v1.2.0/KadamOne-v1.2.0-android-arm64.apk"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -497,7 +501,7 @@
                 <span class="dl-os" aria-hidden="true">🪟</span>
                 <div>
                   <strong>Windows</strong>
-                  <small>≈3 MB installer · Windows 10 &amp; 11</small>
+                  <small>Beta · ≈3 MB installer · Windows 10 &amp; 11</small>
                 </div>
                 <a class="btn btn-primary" href="#" data-download="windows">
                   Download
@@ -510,7 +514,7 @@
                 <span class="dl-os" aria-hidden="true">🤖</span>
                 <div>
                   <strong>Android</strong>
-                  <small>≈14 MB APK · Android 8 and later, arm64</small>
+                  <small>Beta · ≈15 MB APK · Android 7 and later, arm64</small>
                 </div>
                 <a class="btn btn-primary" href="#" data-download="android">
                   Download
@@ -530,8 +534,22 @@
             </p>
             <p class="dl-note">
               The Android build is an APK you install directly, so Android will ask you to allow
-              installs from this source once. It is the same application and the same data model as
-              the desktop build.
+              installs from this source once. This beta is development-signed and intended for
+              direct testing; a future store release will use its production signing identity.
+            </p>
+            <div class="dl-checksums" aria-label="Release checksums">
+              <p class="dl-note">
+                <strong>Windows ZIP SHA-256</strong>
+                <code>78026c64e8767d29e339e63d100c60c21982aaa02dcb2afea250987afa265cc8</code>
+              </p>
+              <p class="dl-note">
+                <strong>Android APK SHA-256</strong>
+                <code>3d1698c54f8a7f5986bbf3f756813501f9839b6e138d7073a2f1e3af1e154491</code>
+              </p>
+            </div>
+            <p class="dl-note">
+              These are beta packages. Back up your KadamOne data before upgrading and report
+              installation problems through the GitHub repository.
             </p>
           </div>
           <div class="dl-steps">
@@ -653,10 +671,10 @@
             <summary>Is there an Android version?</summary>
             <div class="faq-body">
               <p>
-                It is in active development. The application shares one codebase across desktop and
-                mobile, so the planner, journal and calendar behave identically — but we would
-                rather ship it when the offline storage and notification behaviour are properly
-                tested on a real device than announce a date we cannot keep.
+                Yes. An arm64 Android beta is available above for direct testing. It uses the same
+                core data model as the desktop build, but it is development-signed and has not yet
+                completed production store, device-matrix, notification, or accessibility
+                validation.
               </p>
             </div>
           </details>

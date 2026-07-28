@@ -720,7 +720,7 @@ def build() -> None:
         story.append(Spacer(1, 2 * mm))
     story.append(Spacer(1, 5 * mm))
     story.append(p("<b>Licence:</b> KadamOne source code is distributed under the MIT License. This proposal, the university agreement draft, and the policy notes are not legal advice. Institution publication requires completed party details, commercial schedules, data roles, liability terms, governing law, and counsel review.", "KBody"))
-    story.append(p("<b>Verified current status:</b> the source build and automated checks pass. The renamed Windows release needs a fresh metadata-correct rebuild before publication. Android is a beta artifact pending real-device and store validation. The public website's redistribution restrictions must be reconciled with the repository's MIT License. No external penetration test, code-signing validation, regulatory certification, production AI model selection, or university partnership is claimed.", "KBody"))
+    story.append(p("<b>Verified current status:</b> the source build and automated checks pass. A fresh metadata-correct Windows beta and a development-signed Android beta have been prepared with published checksums. Public terms preserve MIT software rights while separating trademark and hosted-service conditions. No external penetration test, production code-signing validation, regulatory certification, production AI model selection, or university partnership is claimed.", "KBody"))
 
     doc.build(story, onFirstPage=page_background, onLaterPages=page_background)
     print(OUTPUT)
