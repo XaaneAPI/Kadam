@@ -13,3 +13,6 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
+
+# Release files the website actually serves are published, unlike build output.
+!website/downloads/

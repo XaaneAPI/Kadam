@@ -292,6 +292,9 @@
     var url = urls[platform];
     if (url) {
       link.setAttribute("href", url);
+      // Ask the browser to save the file rather than try to display it. Without this
+      // some browsers navigate to the binary instead of downloading it.
+      link.setAttribute("download", "");
       return;
     }
     link.addEventListener("click", function (event) {

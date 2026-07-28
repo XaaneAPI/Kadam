@@ -7,12 +7,12 @@
   "platforms": {
     "windows-x64": {
       "file": "KadamOne-v1.2.1-win-x64.zip",
-      "url": "https://github.com/XaaneAPI/Kadam/releases/download/v1.2.1/KadamOne-v1.2.1-win-x64.zip",
+      "url": "https://kadamone.vercel.app/downloads/KadamOne-v1.2.1-win-x64.zip",
       "sha256": "9a1819d788259c75a8838bcc46976fd9e5ddb32bd865218202d0645fca9586fe"
     },
     "android-arm64": {
       "file": "KadamOne-v1.2.1-android-arm64.apk",
-      "url": "https://github.com/XaaneAPI/Kadam/releases/download/v1.2.1/KadamOne-v1.2.1-android-arm64.apk",
+      "url": "https://kadamone.vercel.app/downloads/KadamOne-v1.2.1-android-arm64.apk",
       "sha256": "afa6d214756a8067333e422153832403884e454a31350a7674ca3aeabb61d697"
     }
   }
