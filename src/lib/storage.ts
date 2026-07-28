@@ -3,8 +3,27 @@ import type { AppData } from "../domain/types";
 import { desktopInvoke, isDesktop } from "./desktop";
 
 const STORAGE_KEY = "kadamone-v1";
-/** The key used before the product was renamed to KadamOne. */
-const LEGACY_STORAGE_KEY = "kadamone-v1";
+/**
+ * The key used before the product was renamed to KadamOne.
+ *
+ * This must never equal STORAGE_KEY. It briefly did — a global rename rewrote the old
+ * product name inside this string too — and because `saveData` clears the legacy key
+ * straight after writing, every save deleted itself. Nothing a student did survived a
+ * reload. `assertDistinctKeys` below exists so that can never happen silently again.
+ */
+const LEGACY_STORAGE_KEY = "cse-student-companion-v1";
+
+/**
+ * Compile-time guard. If a future rename ever makes these two literals equal, this
+ * line stops compiling — which is stronger than catching it at runtime, because the
+ * symptom (silent, total data loss) is invisible until a student reloads.
+ */
+type DistinctKeys<A extends string, B extends string> = A extends B ? never : true;
+export const storageKeysAreDistinct: DistinctKeys<typeof STORAGE_KEY, typeof LEGACY_STORAGE_KEY> =
+  true;
+
+/** Exposed so the storage keys can be asserted in tests. */
+export const storageKeys = { current: STORAGE_KEY, legacy: LEGACY_STORAGE_KEY } as const;
 
 export function loadData(): AppData {
   try {

@@ -1,6 +1,6 @@
 [package]
 name = "kadamone"
-version = "1.2.1"
+version = "1.2.2"
 description = "A private, offline-first academic and career planner for Indian computing students"
 authors = ["KadamOne"]
 edition = "2021"

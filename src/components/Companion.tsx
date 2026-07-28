@@ -2,11 +2,12 @@ import { BellOff, Volume2, VolumeX } from "lucide-react";
 import { useMemo, useState } from "react";
 import { canSpeak, companionMessage } from "../domain/companion";
 import { useApp } from "../store/AppContext";
+import { todayIso } from "../lib/clock";
 
 export function Companion() {
   const { data, update } = useApp();
   const [expanded, setExpanded] = useState(true);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayIso();
   const message = useMemo(() => companionMessage(data, today), [data, today]);
 
   if (!data.companion.enabled) return null;

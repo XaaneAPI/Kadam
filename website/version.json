@@ -1,19 +1,19 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "url": "https://kadamone.vercel.app/#download",
-  "sha256": "9a1819d788259c75a8838bcc46976fd9e5ddb32bd865218202d0645fca9586fe",
-  "notes": "Fixes the Android app opening to a connection error, the Android launch crash, a reset that did not clear stored data, smoother animations, and Pro at Rs 149 per month.",
+  "sha256": "3413ef8ad8f94421081c7509e4fb6267d57778e53cbc47955fc7e96208497e7e",
+  "notes": "Fixes saved data being erased on every save, the Android app opening to a connection error, an oversized first screen, and dates following UTC instead of your device.",
   "mandatory": false,
   "platforms": {
     "windows-x64": {
-      "file": "KadamOne-v1.2.1-win-x64.zip",
-      "url": "https://kadamone.vercel.app/downloads/KadamOne-v1.2.1-win-x64.zip",
-      "sha256": "9a1819d788259c75a8838bcc46976fd9e5ddb32bd865218202d0645fca9586fe"
+      "file": "KadamOne-v1.2.2-win-x64.zip",
+      "url": "https://kadamone.vercel.app/downloads/KadamOne-v1.2.2-win-x64.zip",
+      "sha256": "3413ef8ad8f94421081c7509e4fb6267d57778e53cbc47955fc7e96208497e7e"
     },
     "android-arm64": {
-      "file": "KadamOne-v1.2.1-android-arm64.apk",
-      "url": "https://kadamone.vercel.app/downloads/KadamOne-v1.2.1-android-arm64.apk",
-      "sha256": "59fb6b6c94249006766742fc74fb15efc634e80ddbc1d08818ec01d6cc12c3d4"
+      "file": "KadamOne-v1.2.2-android-arm64.apk",
+      "url": "https://kadamone.vercel.app/downloads/KadamOne-v1.2.2-android-arm64.apk",
+      "sha256": "a0d64f39bcbd0989beb7e1ca6baed8e9b8021fb598531559ab6d6a29dc4f1fb4"
     }
   }
 }

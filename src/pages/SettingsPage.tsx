@@ -5,6 +5,7 @@ import {
   FolderOpen,
   Moon,
   Shield,
+  Smartphone,
   Sparkles,
   UserRound,
   Volume2
@@ -20,6 +21,7 @@ import {
   priceAfterDiscount,
   redeemCode
 } from "../domain/licence";
+import { UPI_VPA, buildPaymentRequest, type PaymentRequest } from "../domain/payment";
 import { isDesktop } from "../lib/desktop";
 import { exportData, mergeSaved, openAppFolder, resetLocalData } from "../lib/storage";
 import { useApp } from "../store/AppContext";
@@ -461,6 +463,7 @@ function ProCard() {
   const { data, update } = useApp();
   const licence = data.licence;
   const [code, setCode] = useState("");
+  const [payment, setPayment] = useState<PaymentRequest | null>(null);
   const [feedback, setFeedback] = useState<{ tone: "good" | "bad"; text: string } | null>(null);
 
   const price = priceAfterDiscount(licence);
@@ -517,6 +520,50 @@ function ProCard() {
             The planner, calendar, attendance, marks, projects, exam mode, journal, calculator and
             readiness ladder are free forever and are not affected by this.
           </p>
+
+          {payment ? (
+            <div className="pay-panel">
+              <p className="pay-step">
+                <strong>1.</strong> Pay {formatPaise(price)} to <code>{UPI_VPA}</code>
+              </p>
+              <div className="button-row">
+                <a className="button primary" href={payment.link}>
+                  <Smartphone size={16} /> Open my UPI app
+                </a>
+                <button
+                  className="button ghost"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(UPI_VPA);
+                    setFeedback({ tone: "good", text: "UPI address copied." });
+                  }}
+                >
+                  Copy UPI address
+                </button>
+              </div>
+              <p className="pay-step">
+                <strong>2.</strong> Send this reference to whoever sold you KadamOne:
+              </p>
+              <p className="pay-reference">{payment.reference}</p>
+              <p className="pay-step">
+                <strong>3.</strong> They check the payment and send back an unlock code, which you
+                enter below.
+              </p>
+              <p className="gentle-note">
+                Payment happens inside your own UPI app. KadamOne never sees your UPI PIN, card or
+                bank details. Because there is no payment gateway connected yet, the app cannot
+                confirm a payment by itself — which is why a person checks it and issues the code.
+              </p>
+            </div>
+          ) : (
+            <div className="button-row">
+              <button
+                className="button primary"
+                onClick={() => setPayment(buildPaymentRequest(price))}
+              >
+                <Smartphone size={16} /> Subscribe with UPI
+              </button>
+            </div>
+          )}
         </>
       )}
 

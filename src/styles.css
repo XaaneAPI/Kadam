@@ -1563,12 +1563,13 @@ textarea {
   color: #c5c8dd;
 }
 .step-list {
-  padding: 30px 0 0;
+  padding: clamp(14px, 3vh, 30px) 0 0;
   margin: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-height: 0;
 }
 .step-list li {
   display: flex;
@@ -1718,12 +1719,19 @@ textarea {
 .onboarding-main {
   display: grid;
   place-items: center;
-  padding: 40px;
+  /* Scales the surrounding space down on short windows instead of pushing the card
+     off screen. */
+  padding: clamp(16px, 3.5vh, 40px);
+  min-height: 0;
+  overflow: hidden;
 }
 .onboarding-card {
   width: 100%;
   max-width: 680px;
-  min-height: 580px;
+  /* The card sizes to its content. A fixed minimum height made every step as tall as
+     the longest one, which overflowed an ordinary desktop window and made the first
+     screen look oversized. */
+  max-height: calc(100vh - 2 * clamp(16px, 3.5vh, 40px));
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
@@ -1732,8 +1740,12 @@ textarea {
   flex-direction: column;
 }
 .onboarding-content {
-  padding: 55px 60px 25px;
-  flex: 1;
+  padding: clamp(28px, 4.5vh, 55px) clamp(24px, 5vw, 60px) 25px;
+  flex: 1 1 auto;
+  /* If a step genuinely needs more room than the window has, it scrolls inside the
+     card rather than stretching it. */
+  min-height: 0;
+  overflow-y: auto;
 }
 .onboarding-content h1 {
   max-width: 570px;
@@ -2670,4 +2682,34 @@ textarea {
 .motion-settled :root[data-motion="full"] .page > *,
 .motion-settled .task-card {
   will-change: auto;
+}
+
+/* Pro purchase panel */
+.pay-panel {
+  margin-top: 6px;
+  padding: 14px 16px;
+  background: var(--surface-muted);
+  border-radius: 12px;
+}
+.pay-step {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+.pay-step strong {
+  color: var(--accent);
+  margin-right: 4px;
+}
+.pay-reference {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--surface);
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+  text-align: center;
+  user-select: all;
 }

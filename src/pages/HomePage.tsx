@@ -5,10 +5,11 @@ import { generatePlan } from "../domain/planner";
 import type { StudyTask } from "../domain/types";
 import { useApp } from "../store/AppContext";
 import { Badge, Card, PageHeader, Progress } from "../components/UI";
+import { useToday } from "../lib/clock";
 
 export function HomePage({ onFocus }: { onFocus: (task: StudyTask) => void }) {
   const { data } = useApp();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = useToday();
   const plan = generatePlan({
     date: today,
     tasks: data.tasks,

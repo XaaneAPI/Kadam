@@ -15,11 +15,12 @@ import { generatePlan } from "../domain/planner";
 import type { StudyTask, TaskKind } from "../domain/types";
 import { createId } from "../lib/id";
 import { useApp } from "../store/AppContext";
+import { useToday } from "../lib/clock";
 
 export function TodayPage({ onFocus }: { onFocus: (task: StudyTask) => void }) {
   const { data, update } = useApp();
   const [adding, setAdding] = useState(false);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = useToday();
   const plan = generatePlan({
     date: today,
     tasks: data.tasks,
