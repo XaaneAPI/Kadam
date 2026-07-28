@@ -9,6 +9,15 @@ edition = "2021"
 name = "kadamone_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[features]
+# Selects a production build: the frontend is embedded in the binary and served over
+# Tauri's custom protocol. Without it the build is a development build that expects a
+# dev server on localhost, which is useless once shipped to a device.
+#
+# The Tauri CLI enables this automatically. A direct `cargo build` does not, so any
+# build that bypasses the CLI must pass `--features custom-protocol`.
+custom-protocol = ["tauri/custom-protocol"]
+
 [build-dependencies]
 tauri-build = { version = "2.6.3", features = [] }
 
