@@ -1,19 +1,19 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "url": "https://kadamone.vercel.app/#download",
-  "sha256": "78026c64e8767d29e339e63d100c60c21982aaa02dcb2afea250987afa265cc8",
-  "notes": "KadamOne 1.2.0 beta for Windows x64 and Android arm64.",
+  "sha256": "9a1819d788259c75a8838bcc46976fd9e5ddb32bd865218202d0645fca9586fe",
+  "notes": "Fixes the Android app failing to open, adds a real reset that clears stored data, smoother animations, and Pro at Rs 149 per month.",
   "mandatory": false,
   "platforms": {
     "windows-x64": {
-      "file": "KadamOne-v1.2.0-win-x64.zip",
-      "url": "https://github.com/XaaneAPI/Kadam/releases/download/v1.2.0/KadamOne-v1.2.0-win-x64.zip",
-      "sha256": "78026c64e8767d29e339e63d100c60c21982aaa02dcb2afea250987afa265cc8"
+      "file": "KadamOne-v1.2.1-win-x64.zip",
+      "url": "https://github.com/XaaneAPI/Kadam/releases/download/v1.2.1/KadamOne-v1.2.1-win-x64.zip",
+      "sha256": "9a1819d788259c75a8838bcc46976fd9e5ddb32bd865218202d0645fca9586fe"
     },
     "android-arm64": {
-      "file": "KadamOne-v1.2.0-android-arm64.apk",
-      "url": "https://github.com/XaaneAPI/Kadam/releases/download/v1.2.0/KadamOne-v1.2.0-android-arm64.apk",
-      "sha256": "3d1698c54f8a7f5986bbf3f756813501f9839b6e138d7073a2f1e3af1e154491"
+      "file": "KadamOne-v1.2.1-android-arm64.apk",
+      "url": "https://github.com/XaaneAPI/Kadam/releases/download/v1.2.1/KadamOne-v1.2.1-android-arm64.apk",
+      "sha256": "afa6d214756a8067333e422153832403884e454a31350a7674ca3aeabb61d697"
     }
   }
 }

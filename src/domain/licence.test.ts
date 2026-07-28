@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FREE_LICENCE,
+  PRO_BILLING_PERIOD,
   PRO_PRICE_PAISE,
   formatPaise,
   obfuscate,
@@ -70,7 +71,14 @@ describe("Pro pricing", () => {
 
   it("takes 10% off when a discount is held", () => {
     const discounted = { ...FREE_LICENCE, discountPercent: 10 };
+    expect(priceAfterDiscount(discounted)).toBe(13410);
     expect(priceAfterDiscount(discounted, 49900)).toBe(44910);
+  });
+
+  it("prices Pro at 149 rupees a month", () => {
+    expect(PRO_PRICE_PAISE).toBe(14900);
+    expect(formatPaise(PRO_PRICE_PAISE)).toBe("₹149");
+    expect(PRO_BILLING_PERIOD).toBe("per month");
   });
 
   it("never produces a negative price", () => {

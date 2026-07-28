@@ -13,9 +13,15 @@ import { useEffect, useRef, useState } from "react";
 import { Badge, Card, PageHeader } from "../components/UI";
 import type { AppData } from "../domain/types";
 import { defaultData } from "../domain/defaults";
-import { PRO_PRICE_PAISE, formatPaise, priceAfterDiscount, redeemCode } from "../domain/licence";
+import {
+  PRO_BILLING_PERIOD,
+  PRO_PRICE_PAISE,
+  formatPaise,
+  priceAfterDiscount,
+  redeemCode
+} from "../domain/licence";
 import { isDesktop } from "../lib/desktop";
-import { exportData, mergeSaved, openAppFolder } from "../lib/storage";
+import { exportData, mergeSaved, openAppFolder, resetLocalData } from "../lib/storage";
 import { useApp } from "../store/AppContext";
 
 export function SettingsPage() {
@@ -393,11 +399,27 @@ export function SettingsPage() {
           <button
             className="button ghost"
             onClick={() => {
-              if (confirm("Reset the local demo data? This cannot be undone without a backup."))
-                replace(structuredClone(defaultData));
+              if (
+                !confirm(
+                  "Erase this profile and all study data on this device? Journals and backups are kept. This cannot be undone."
+                )
+              )
+                return;
+              void resetLocalData()
+                .then(() => {
+                  replace(structuredClone(defaultData));
+                  setMessage("Local data erased. Onboarding will start again.");
+                })
+                .catch((error: unknown) => {
+                  setMessage(
+                    `Local data could not be fully erased, so nothing was changed. ${
+                      error instanceof Error ? error.message : String(error)
+                    }`
+                  );
+                });
             }}
           >
-            Reset local data
+            Erase local data
           </button>
         </Card>
       </div>
@@ -484,6 +506,7 @@ function ProCard() {
         <>
           <div className="pro-price">
             <strong>{formatPaise(price)}</strong>
+            <span className="pro-period">{PRO_BILLING_PERIOD}</span>
             {licence.discountPercent > 0 && (
               <span className="pro-was">
                 <s>{formatPaise(PRO_PRICE_PAISE)}</s> {licence.discountPercent}% off applied

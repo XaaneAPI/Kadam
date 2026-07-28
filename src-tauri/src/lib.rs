@@ -3,6 +3,7 @@ mod storage;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use storage::{AppStorage, BackupSummary};
+use tauri::Manager;
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -50,6 +51,13 @@ fn create_backup() -> Result<BackupSummary, String> {
         .map_err(|error| error.to_string())
 }
 
+/// Wipes the local database so the application starts fresh. Journals and backups
+/// are kept: they are the student's own writing, not application state.
+#[tauri::command]
+fn reset_local_data() -> Result<(), String> {
+    storage()?.reset_state().map_err(|error| error.to_string())
+}
+
 /// Opens one of the application's own folders in Windows Explorer. `kind` selects a
 /// known folder; a path is never accepted from the frontend.
 #[tauri::command]
@@ -93,10 +101,31 @@ fn local_paths() -> Result<Vec<PathBuf>, String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .setup(|_| {
-            storage()
-                .and_then(|store| store.initialize().map_err(|error| error.to_string()))
-                .map_err(std::io::Error::other)?;
+        .setup(|app| {
+            // Ask the runtime where this platform lets us write. On Android there is
+            // no Documents folder and no XDG environment, so `dirs` finds nothing —
+            // resolving through Tauri is the only portable answer.
+            let data_dir = app
+                .path()
+                .app_data_dir()
+                .unwrap_or_else(|_| PathBuf::from("."));
+            let documents_dir = app
+                .path()
+                .document_dir()
+                .map(|dir| dir.join("KadamOne"))
+                .unwrap_or_else(|_| data_dir.join("Documents"));
+            AppStorage::use_paths(data_dir, documents_dir);
+
+            // A storage problem must not stop the window opening. The interface can
+            // still run on local browser storage, and the student sees the app rather
+            // than an icon that does nothing when tapped.
+            if let Err(error) = storage().and_then(|store| {
+                store
+                    .initialize()
+                    .map_err(|initialise_error| initialise_error.to_string())
+            }) {
+                eprintln!("KadamOne: local storage is unavailable: {error}");
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -105,6 +134,7 @@ pub fn run() {
             save_app_state,
             write_daily_journal,
             create_backup,
+            reset_local_data,
             open_app_folder,
             export_backup_file,
             local_paths

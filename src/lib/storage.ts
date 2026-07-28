@@ -64,3 +64,25 @@ export async function exportData(data: AppData): Promise<string> {
 export async function openAppFolder(kind: "data" | "journal" | "backup" | "export") {
   return desktopInvoke<string>("open_app_folder", { kind });
 }
+
+/**
+ * Removes every trace of the current student from this device.
+ *
+ * Clearing browser storage alone is not enough: the desktop and Android builds
+ * hydrate from SQLite at startup, so a profile would reappear on the next launch.
+ * Journals and backups on disk are left alone — those are the student's own
+ * writing, and a reset button should not delete their work.
+ */
+export async function resetLocalData(): Promise<void> {
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(LEGACY_STORAGE_KEY);
+  // Journal drafts are stored per day under their own keys.
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith("journal-") || key.startsWith("kadamone-")) {
+      localStorage.removeItem(key);
+    }
+  }
+  if (isDesktop()) {
+    await desktopInvoke("reset_local_data");
+  }
+}

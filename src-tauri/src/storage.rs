@@ -5,10 +5,14 @@ use sha2::{Digest, Sha256};
 use std::fs::{self, File};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 use zip::{write::SimpleFileOptions, CompressionMethod, ZipWriter};
 
 const MIGRATION_001: &str = include_str!("../migrations/001_initial.sql");
 const MIGRATION_002: &str = include_str!("../migrations/002_student_companion_v1_2.sql");
+
+/// Folders resolved by the Tauri runtime, set once during application setup.
+static RESOLVED_PATHS: OnceLock<(PathBuf, PathBuf)> = OnceLock::new();
 
 /// Folder names used before the product was renamed to KadamOne.
 const LEGACY_DATA_DIR: &str = "CSEStudentCompanion";
@@ -29,7 +33,32 @@ pub struct BackupSummary {
 }
 
 impl AppStorage {
+    /// Records the folders Tauri resolved for this platform.
+    ///
+    /// Android has no XDG environment and no Documents folder, so `dirs` returns
+    /// `None` for everything and the application cannot find anywhere to write.
+    /// Tauri knows the correct per-app sandbox on every platform, so the runtime
+    /// tells storage where to live during setup.
+    pub fn use_paths(data_dir: PathBuf, documents_dir: PathBuf) {
+        // Earlier builds resolved their own folders rather than asking Tauri, so an
+        // upgrading student already has a database somewhere else. Move it across
+        // instead of silently starting them from an empty app.
+        let data_dir = adopt_first_existing(data_dir, legacy_data_dirs());
+        let documents_dir = adopt_first_existing(documents_dir, legacy_document_dirs());
+        let _ = RESOLVED_PATHS.set((data_dir, documents_dir));
+    }
+
     pub fn open_default() -> io::Result<Self> {
+        if let Some((data_dir, documents_dir)) = RESOLVED_PATHS.get() {
+            return Ok(Self {
+                data_dir: data_dir.clone(),
+                documents_dir: documents_dir.clone(),
+            });
+        }
+        Self::open_from_user_dirs()
+    }
+
+    fn open_from_user_dirs() -> io::Result<Self> {
         // Android exposes neither a "local app data" nor a "Documents" folder through
         // `dirs`, so fall back through progressively more generic locations rather
         // than failing to start on mobile.
@@ -145,6 +174,30 @@ impl AppStorage {
         Ok(target)
     }
 
+    /// Deletes the local database so the next launch starts from nothing.
+    ///
+    /// Clearing browser storage is not enough on the desktop and Android builds:
+    /// state is hydrated from SQLite on startup, so a profile the student thought
+    /// they had removed comes straight back. Journals and backups are deliberately
+    /// left alone — they are the student's own written work, and a settings button
+    /// should not destroy it.
+    pub fn reset_state(&self) -> Result<(), Box<dyn std::error::Error>> {
+        let database = self.database_path();
+        if database.exists() {
+            fs::remove_file(&database)?;
+        }
+        // SQLite's write-ahead log and shared-memory files hold committed data too;
+        // leaving them behind would restore the rows we just deleted.
+        for suffix in ["-wal", "-shm"] {
+            let sidecar = PathBuf::from(format!("{}{suffix}", database.display()));
+            if sidecar.exists() {
+                fs::remove_file(sidecar)?;
+            }
+        }
+        self.initialize()?;
+        Ok(())
+    }
+
     pub fn exports_dir(&self) -> PathBuf {
         self.documents_dir.join("Exports")
     }
@@ -226,6 +279,45 @@ impl AppStorage {
 /// product name is moved across, so an upgrading student keeps their database, journals
 /// and backups. If the move cannot happen the legacy folder is used as-is, because
 /// reaching the student's existing data matters more than the folder's name.
+/// Folders earlier versions of KadamOne wrote application state into.
+fn legacy_data_dirs() -> Vec<PathBuf> {
+    let mut candidates = Vec::new();
+    if let Some(local) = dirs::data_local_dir() {
+        candidates.push(local.join("KadamOne"));
+        candidates.push(local.join(LEGACY_DATA_DIR));
+    }
+    candidates
+}
+
+/// Folders earlier versions wrote journals, backups and exports into.
+fn legacy_document_dirs() -> Vec<PathBuf> {
+    let mut candidates = Vec::new();
+    if let Some(documents) = dirs::document_dir() {
+        candidates.push(documents.join("KadamOne"));
+        candidates.push(documents.join(LEGACY_DOCUMENTS_DIR));
+    }
+    candidates
+}
+
+/// Adopts the first legacy folder that exists, in priority order.
+///
+/// Only runs when the current folder is absent, so a student who already has data in
+/// the right place is never disturbed.
+fn adopt_first_existing(current: PathBuf, candidates: Vec<PathBuf>) -> PathBuf {
+    if current.exists() {
+        return current;
+    }
+    for candidate in candidates {
+        if candidate == current {
+            continue;
+        }
+        if candidate.exists() {
+            return adopt_legacy(current, candidate);
+        }
+    }
+    current
+}
+
 fn adopt_legacy(current: PathBuf, legacy: PathBuf) -> PathBuf {
     if current.exists() || !legacy.exists() {
         return current;
@@ -319,6 +411,69 @@ mod tests {
         assert_eq!(
             adopt_legacy(current.clone(), root.path().join(LEGACY_DATA_DIR)),
             current
+        );
+    }
+
+    #[test]
+    fn adopts_the_first_legacy_folder_that_exists() {
+        let root = TempDir::new().unwrap();
+        let current = root.path().join("Roaming");
+        let newer_legacy = root.path().join("KadamOne");
+        let older_legacy = root.path().join(LEGACY_DATA_DIR);
+
+        // Both old locations exist; the more recent one must win.
+        fs::create_dir_all(&newer_legacy).unwrap();
+        fs::write(newer_legacy.join("companion.db"), b"recent").unwrap();
+        fs::create_dir_all(&older_legacy).unwrap();
+        fs::write(older_legacy.join("companion.db"), b"ancient").unwrap();
+
+        let chosen = adopt_first_existing(
+            current.clone(),
+            vec![newer_legacy.clone(), older_legacy.clone()],
+        );
+
+        assert_eq!(chosen, current);
+        assert_eq!(fs::read(current.join("companion.db")).unwrap(), b"recent");
+        assert!(
+            older_legacy.exists(),
+            "the untouched folder must be left alone"
+        );
+    }
+
+    #[test]
+    fn leaves_existing_data_alone() {
+        let root = TempDir::new().unwrap();
+        let current = root.path().join("Roaming");
+        let legacy = root.path().join("KadamOne");
+        fs::create_dir_all(&current).unwrap();
+        fs::write(current.join("companion.db"), b"mine").unwrap();
+        fs::create_dir_all(&legacy).unwrap();
+        fs::write(legacy.join("companion.db"), b"old").unwrap();
+
+        assert_eq!(adopt_first_existing(current.clone(), vec![legacy]), current);
+        assert_eq!(fs::read(current.join("companion.db")).unwrap(), b"mine");
+    }
+
+    #[test]
+    fn reset_removes_the_database_but_keeps_journals() {
+        let root = TempDir::new().unwrap();
+        let store = AppStorage::at(root.path().join("data"), root.path().join("docs"));
+        store.initialize().unwrap();
+        store
+            .save_state(r#"{"version":2,"profile":{"name":"Priya"}}"#)
+            .unwrap();
+        let journal = store.write_journal("2026-07-29", "# Mine").unwrap();
+
+        store.reset_state().unwrap();
+
+        assert_eq!(
+            store.load_state().unwrap(),
+            None,
+            "the profile must be gone"
+        );
+        assert!(
+            journal.exists(),
+            "the student's own writing must survive a reset"
         );
     }
 

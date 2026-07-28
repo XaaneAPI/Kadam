@@ -33,8 +33,11 @@ export const FREE_LICENCE: Licence = {
   discountPercent: 0
 };
 
-/** Full price of KadamOne Pro in paise, so money is never held as a float. */
-export const PRO_PRICE_PAISE = 49900;
+/** Monthly price of KadamOne Pro in paise, so money is never held as a float. */
+export const PRO_PRICE_PAISE = 14900;
+
+/** How the price is billed, shown next to the amount so nobody expects a one-off charge. */
+export const PRO_BILLING_PERIOD = "per month";
 
 export type RedeemOutcome =
   | { kind: "pro_unlocked"; licence: Licence; message: string }

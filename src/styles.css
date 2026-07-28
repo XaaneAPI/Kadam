@@ -134,7 +134,8 @@ svg {
   display: grid;
   grid-template-columns: var(--sidebar) minmax(0, 1fr);
   min-height: 100vh;
-  transition: grid-template-columns 0.2s ease;
+  /* grid-template-columns is deliberately not transitioned: animating it relayouts
+     the whole application every frame and makes the sidebar toggle stutter. */
 }
 .app-shell.sidebar-collapsed {
   grid-template-columns: 82px minmax(0, 1fr);
@@ -2319,7 +2320,8 @@ textarea {
 }
 
 :root[data-motion="full"] .page > * {
-  animation: ko-rise 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ko-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 /* Stagger the first few blocks of a page so it assembles rather than blinks. */
 :root[data-motion="full"] .page > *:nth-child(1) {
@@ -2339,7 +2341,8 @@ textarea {
 :root[data-motion="full"] .subject-grid > *,
 :root[data-motion="full"] .project-grid > *,
 :root[data-motion="full"] .cards > * {
-  animation: ko-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ko-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 :root[data-motion="full"] .home-grid > *:nth-child(2),
 :root[data-motion="full"] .subject-grid > *:nth-child(2),
@@ -2359,7 +2362,8 @@ textarea {
 
 /* Task rows arrive in order, which makes the plan read top-to-bottom. */
 :root[data-motion="full"] .task-card {
-  animation: ko-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ko-rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 :root[data-motion="full"] .task-card:nth-child(2) {
   animation-delay: 0.05s;
@@ -2647,4 +2651,23 @@ textarea {
 .alert-warning {
   background: var(--warning-soft);
   color: var(--warning);
+}
+
+.pro-period {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* The hints above are only useful while the entrance animation is running. */
+:root[data-motion="full"] .page > *,
+:root[data-motion="full"] .home-grid > *,
+:root[data-motion="full"] .subject-grid > *,
+:root[data-motion="full"] .project-grid > *,
+:root[data-motion="full"] .task-card {
+  animation-fill-mode: both;
+}
+.motion-settled :root[data-motion="full"] .page > *,
+.motion-settled .task-card {
+  will-change: auto;
 }
