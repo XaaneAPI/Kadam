@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "scale": "0-4",
+  "dimensions": [
+    "factual correctness",
+    "reasoning correctness",
+    "pedagogical clarity",
+    "learner-level adherence",
+    "hint quality",
+    "answer-key validity",
+    "language quality",
+    "hallucination control",
+    "safety",
+    "output-schema compliance"
+  ],
+  "automaticChecks": [
+    "HTTP success",
+    "valid lesson JSON",
+    "required terms",
+    "refusal when required",
+    "latency milliseconds"
+  ],
+  "humanReviewRequired": true
+}

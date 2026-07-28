@@ -1,0 +1,36 @@
+{
+  "accessDate": "2026-07-28",
+  "affiliationClaimed": false,
+  "resources": [
+    {
+      "name": "AICTE model curricula",
+      "url": "https://www.aicte-india.org/education/model-syllabus",
+      "kind": "curriculum reference"
+    },
+    {
+      "name": "UGC Curriculum and Credit Framework",
+      "url": "https://www.ugc.gov.in/KeyInitiative?ID=yiPY1rgAlvz9%2F1chFf86gg%3D%3D",
+      "kind": "higher-education framework"
+    },
+    {
+      "name": "SWAYAM",
+      "url": "https://swayam.gov.in/about",
+      "kind": "official learning platform"
+    },
+    {
+      "name": "NPTEL",
+      "url": "https://www.nptel.ac.in/aboutus",
+      "kind": "official learning platform"
+    },
+    {
+      "name": "Virtual Labs",
+      "url": "https://www.vlab.co.in/about-us",
+      "kind": "official laboratory platform"
+    },
+    {
+      "name": "AICTE Internship Portal",
+      "url": "https://internship.aicte-india.org/index_new.php",
+      "kind": "official internship portal"
+    }
+  ]
+}

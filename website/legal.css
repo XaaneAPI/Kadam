@@ -1,0 +1,171 @@
+/* Long-form legal and documentation pages. Inherits every token from styles.css. */
+
+.doc-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 26px 90px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 46px;
+  align-items: start;
+}
+
+.doc-nav {
+  position: sticky;
+  top: 96px;
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--sh-sm);
+}
+.doc-nav h2 {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-deep);
+  margin-bottom: 12px;
+}
+.doc-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.doc-nav a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.25s var(--ease);
+}
+.doc-nav a:hover,
+.doc-nav a.current {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  transform: translateX(3px);
+}
+
+.doc-body {
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--r-lg);
+  padding: 46px 52px;
+  box-shadow: var(--sh-sm);
+}
+.doc-body h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  margin-bottom: 8px;
+}
+.doc-meta {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin-bottom: 34px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--divider);
+}
+.doc-body h2 {
+  font-size: 1.5rem;
+  margin: 40px 0 12px;
+  scroll-margin-top: 110px;
+}
+.doc-body h2:first-of-type {
+  margin-top: 0;
+}
+.doc-body h3 {
+  font-size: 1.05rem;
+  margin: 26px 0 8px;
+}
+.doc-body p,
+.doc-body li {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+.doc-body ul,
+.doc-body ol {
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.doc-body strong {
+  color: var(--ink);
+}
+.doc-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 22px;
+  font-size: 15px;
+}
+.doc-body th,
+.doc-body td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--divider);
+  vertical-align: top;
+}
+.doc-body th {
+  color: var(--ink);
+  font-weight: 800;
+  background: var(--bg);
+}
+.doc-table-scroll {
+  overflow-x: auto;
+}
+
+/* Callouts */
+.note {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent-deep);
+}
+.note p:last-child {
+  margin-bottom: 0;
+}
+.note-warn {
+  border-left-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+}
+.note-warn strong {
+  color: var(--bad);
+}
+.note-good {
+  border-left-color: var(--good);
+  background: color-mix(in srgb, var(--good) 12%, transparent);
+}
+.note-good strong {
+  color: var(--good);
+}
+
+.doc-toc-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .doc-shell {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .doc-nav {
+    position: static;
+  }
+  .doc-body {
+    padding: 30px 22px;
+  }
+}

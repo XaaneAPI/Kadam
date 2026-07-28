@@ -1,0 +1,22 @@
+{
+  "name": "student-companion-server",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch api/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/api/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "fastify": "5.10.0",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "tsx": "4.23.1",
+    "typescript": "5.7.2",
+    "vitest": "4.1.10"
+  }
+}

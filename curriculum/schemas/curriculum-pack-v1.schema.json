@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://student-companion.local/schemas/curriculum-pack-v1.schema.json",
+  "title": "Student Companion curriculum pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "metadata", "semesters"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "programme",
+        "regulation",
+        "version",
+        "sourceUrl",
+        "sourceDate",
+        "status",
+        "checksum",
+        "lastReviewedDate"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "programme": { "type": "string", "minLength": 1 },
+        "regulation": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "sourceUrl": { "type": "string", "minLength": 1 },
+        "sourceDate": { "type": "string", "format": "date" },
+        "status": {
+          "enum": [
+            "officially_verified",
+            "institution_verified",
+            "community_contributed",
+            "student_created",
+            "generic_roadmap",
+            "deprecated"
+          ]
+        },
+        "checksum": { "type": "string", "minLength": 8 },
+        "lastReviewedDate": { "type": "string", "format": "date" }
+      }
+    },
+    "semesters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["number", "subjects"],
+        "properties": {
+          "number": { "type": "integer", "minimum": 1 },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "code", "units"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "code": { "type": "string" },
+                "units": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "title", "topics"],
+                    "properties": {
+                      "id": { "type": "string", "minLength": 1 },
+                      "title": { "type": "string", "minLength": 1 },
+                      "topics": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "title",
+                            "estimatedMinutes",
+                            "prerequisites",
+                            "resources"
+                          ],
+                          "properties": {
+                            "id": { "type": "string", "minLength": 1 },
+                            "title": { "type": "string", "minLength": 1 },
+                            "estimatedMinutes": { "type": "integer", "minimum": 1 },
+                            "prerequisites": {
+                              "type": "array",
+                              "items": { "type": "string" }
+                            },
+                            "resources": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": ["title", "url", "provider"],
+                                "properties": {
+                                  "title": { "type": "string", "minLength": 1 },
+                                  "url": { "type": "string", "format": "uri" },
+                                  "provider": { "type": "string", "minLength": 1 }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

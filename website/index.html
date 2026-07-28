@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KadamOne — One clear step, every day</title>
+    <meta
+      name="description"
+      content="KadamOne is a free, offline-first academic and career planner for Indian computing students. It turns your syllabus, deadlines and projects into one realistic next step — and works without AI, without an account, and without internet."
+    />
+    <meta name="theme-color" content="#f5ead8" />
+    <meta property="og:title" content="KadamOne — One clear step, every day" />
+    <meta
+      property="og:description"
+      content="A free, offline-first academic and career planner for Indian computing students."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // Content is only hidden for the reveal animation when scripting can bring it
+      // back. Without JS the page renders fully, with no blank sections.
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Decorative field that drifts behind the whole page. -->
+    <div class="aurora" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">
+          <strong>KadamOne</strong>
+          <small>One clear step, every day</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#what">What it is</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Free &amp; AI</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="./terms.html">Legal</a>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="#download">
+        Download
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" />
+        </svg>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-mobile">
+        <span class="sr-only">Open menu</span>
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </header>
+    <div class="nav-mobile" id="nav-mobile" hidden>
+      <a href="#what">What it is</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Free &amp; AI</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+    </div>
+
+    <main id="main">
+      <!-- ────────────────────────────── HERO ────────────────────────────── -->
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">For Indian computing students</p>
+          <h1 class="hero-title">
+            <span class="line"><span>Stop guessing</span></span>
+            <span class="line"><span>what to study</span></span>
+            <span class="line accent"><span>next.</span></span>
+          </h1>
+          <p class="lede reveal" data-delay="1">
+            KadamOne turns your syllabus, deadlines, projects and career goals into
+            <strong>one realistic next step</strong> — recalculated every day, explained in plain
+            language, and stored entirely on your own computer.
+          </p>
+          <div class="hero-actions reveal" data-delay="2">
+            <a class="btn btn-primary btn-lg" href="#download">
+              Download
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="i">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#what">See how it works</a>
+          </div>
+          <ul class="hero-badges reveal" data-delay="3">
+            <li><span class="dot"></span> Free forever</li>
+            <li><span class="dot"></span> Works offline</li>
+            <li><span class="dot"></span> No account</li>
+            <li><span class="dot"></span> No ads, no tracking</li>
+          </ul>
+        </div>
+
+        <!-- A living miniature of the app's Today screen. -->
+        <div class="hero-app" aria-hidden="true">
+          <div class="app-frame float">
+            <div class="app-bar">
+              <span class="app-dot"></span><span class="app-dot"></span
+              ><span class="app-dot"></span>
+              <span class="app-title">KadamOne</span>
+            </div>
+            <div class="app-body">
+              <div class="app-head">
+                <p class="app-eyebrow">Next action</p>
+                <h3 class="app-h" id="demo-title">Write a small program using a loop</h3>
+                <div class="app-meta">
+                  <span class="pill" id="demo-subject">Programming foundations</span>
+                  <span class="muted" id="demo-mins">45 min</span>
+                </div>
+                <p class="app-reason" id="demo-reason">
+                  Chosen because it unlocks four later topics.
+                </p>
+              </div>
+              <div class="app-ring">
+                <svg viewBox="0 0 120 120">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-value" cx="60" cy="60" r="52" id="demo-ring" />
+                </svg>
+                <div class="ring-label">
+                  <strong data-count="75">0</strong><span>of 120 min</span>
+                </div>
+              </div>
+              <div class="app-list">
+                <div class="app-row"><span class="tick"></span> Revise Unit 2 — DBMS</div>
+                <div class="app-row"><span class="tick"></span> Finish calculator milestone</div>
+                <div class="app-row dim"><span class="tick"></span> Optional: Git branching</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span></span>
+        </div>
+      </section>
+
+      <!-- ────────────────────────── MARQUEE ────────────────────────── -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee">
+          <div class="marquee-track">
+            <span>B.Tech CSE</span><span>•</span><span>Information Technology</span><span>•</span>
+            <span>AI &amp; Machine Learning</span><span>•</span><span>Data Science</span
+            ><span>•</span> <span>Cybersecurity</span><span>•</span><span>BCA</span><span>•</span
+            ><span>MCA</span> <span>•</span><span>B.Sc Computer Science</span><span>•</span
+            ><span>IoT</span><span>•</span><span>Cloud Computing</span><span>•</span
+            ><span>Polytechnic</span><span>•</span> <span>B.Tech CSE</span><span>•</span
+            ><span>Information Technology</span><span>•</span> <span>AI &amp; Machine Learning</span
+            ><span>•</span><span>Data Science</span><span>•</span> <span>Cybersecurity</span
+            ><span>•</span><span>BCA</span><span>•</span><span>MCA</span> <span>•</span
+            ><span>B.Sc Computer Science</span><span>•</span><span>IoT</span><span>•</span
+            ><span>Cloud Computing</span><span>•</span><span>Polytechnic</span><span>•</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ────────────────────────── WHAT IT IS ────────────────────────── -->
+      <section class="section" id="what">
+        <div class="section-head reveal">
+          <p class="eyebrow">The problem</p>
+          <h2>Most students don't lack effort. They lack a decision.</h2>
+          <p class="section-lede">
+            You open your laptop with six subjects, two deadlines, a half-finished project and a
+            vague worry about internships. The hardest part of the day is not the studying — it is
+            deciding what to study first. KadamOne makes that decision for you, and then shows its
+            reasoning so you can disagree with it.
+          </p>
+        </div>
+
+        <div class="split">
+          <article class="panel panel-bad reveal">
+            <h3>Without a system</h3>
+            <ul class="ticks bad">
+              <li>Study whatever feels urgent this evening</li>
+              <li>Notice a deadline the night before</li>
+              <li>Re-read notes and mistake recognition for understanding</li>
+              <li>Miss three days and quietly abandon the plan</li>
+              <li>Reach third year with no finished project to show</li>
+            </ul>
+          </article>
+          <article class="panel panel-good reveal" data-delay="1">
+            <h3>With KadamOne</h3>
+            <ul class="ticks good">
+              <li>Open the app and see one task, with the reason for it</li>
+              <li>Deadlines and exams raise priority automatically</li>
+              <li>A topic advances only when you show evidence you can do it</li>
+              <li>Miss three days and get a capped, approved recovery plan</li>
+              <li>Build a visible record of projects and practice as you go</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="stats">
+          <div class="stat reveal">
+            <strong data-count="12">0</strong><span>screens, one job each</span>
+          </div>
+          <div class="stat reveal" data-delay="1">
+            <strong data-count="0" data-suffix="₹">0</strong><span>cost for the core app</span>
+          </div>
+          <div class="stat reveal" data-delay="2">
+            <strong data-count="100" data-suffix="%">0</strong><span>works with no internet</span>
+          </div>
+          <div class="stat reveal" data-delay="3">
+            <strong data-count="0">0</strong><span>accounts or sign-ups</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ────────────────────────── FEATURES ────────────────────────── -->
+      <section class="section alt" id="features">
+        <div class="section-head reveal">
+          <p class="eyebrow">What's inside</p>
+          <h2>A full academic operating system, not a to-do list.</h2>
+          <p class="section-lede">
+            Every one of these works offline, for free, with no AI involved. They are the product —
+            not a teaser for a subscription.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <span class="card-icon">🧭</span>
+            <h3>Deterministic daily planner</h3>
+            <p>
+              Ranks your work by deadline urgency, academic importance, prerequisite impact, exam
+              proximity and weak topics — then fits it inside the study time you actually said you
+              have. Every item shows why it was chosen.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <span class="card-icon">🩹</span>
+            <h3>Holiday &amp; missed-day recovery</h3>
+            <p>
+              Mark a day off, an illness or a family event. KadamOne finds the displaced work,
+              protects urgent deadlines and prerequisites, delays optional work first, and caps how
+              many extra minutes it adds per day. You approve the plan before it applies.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <span class="card-icon">🎯</span>
+            <h3>Evidence-based mastery</h3>
+            <p>
+              A topic cannot become "mastered" by ticking a box. It moves through
+              <em>introduced → guided practice → solved independently → retained → applied</em>, and
+              only real evidence advances it.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="3">
+            <span class="card-icon">📅</span>
+            <h3>Calendar &amp; reminders</h3>
+            <p>
+              Classes, study blocks, assignments, labs, exams, milestones and holidays with exact
+              start and end times, recurring events and Windows notifications.
+            </p>
+          </article>
+          <article class="card reveal">
+            <span class="card-icon">📊</span>
+            <h3>Attendance, marks, SGPA &amp; CGPA</h3>
+            <p>
+              Track attendance against your own college's threshold and see how many classes you can
+              still miss. Grading rules are configurable — no single university's scheme is
+              hardcoded.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <span class="card-icon">🛠️</span>
+            <h3>Projects &amp; evidence vault</h3>
+            <p>
+              Milestones, tasks, repository links, screenshots, reports and reflections — from
+              first-year mini projects to the final-year capstone. Export it as a portfolio.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <span class="card-icon">🪜</span>
+            <h3>Internship readiness ladder</h3>
+            <p>
+              Six explainable levels from <em>foundation</em> to <em>interview ready</em>. Each
+              locked level lists exactly what evidence is missing and the next three actions. Always
+              labelled an estimate, never a guarantee.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="3">
+            <span class="card-icon">📓</span>
+            <h3>Markdown journal</h3>
+            <p>
+              One plain Markdown file per day in your Documents folder, written atomically. Yours to
+              read, edit, back up or take elsewhere — forever.
+            </p>
+          </article>
+          <article class="card reveal">
+            <span class="card-icon">🧮</span>
+            <h3>Offline calculator</h3>
+            <p>
+              A real scientific calculator with history, built into the app so you never leave your
+              plan to open another window.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <span class="card-icon">💬</span>
+            <h3>Tara, your companion</h3>
+            <p>
+              Tara reads out what is actually true in your plan — remaining tasks, deadlines,
+              attendance risk. She never invents academic information, and every spoken line stays
+              visible as text. Voice can be turned off entirely.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <span class="card-icon">🎓</span>
+            <h3>Curriculum you control</h3>
+            <p>
+              Add your real syllabus, unit by unit. Every curriculum pack is labelled with its
+              source and verification status — a generic roadmap is never presented as your
+              university's official syllabus.
+            </p>
+          </article>
+          <article class="card reveal" data-delay="3">
+            <span class="card-icon">💾</span>
+            <h3>Backup &amp; export</h3>
+            <p>
+              One click writes a dated ZIP containing your database and journals, plus a JSON export
+              you can restore from. Your data leaves whenever you want it to.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ────────────────────────── HOW IT WORKS ────────────────────────── -->
+      <section class="section" id="how">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Four steps, then it runs itself.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-n">1</span>
+            <div>
+              <h3>Tell it about you</h3>
+              <p>
+                Name, semester, college, how much you can realistically study, and how familiar
+                computing already feels. "I don't know yet" is a valid answer to almost everything.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal" data-delay="1">
+            <span class="step-n">2</span>
+            <div>
+              <h3>Get a first plan immediately</h3>
+              <p>
+                Your answers produce a real first day — not an empty screen asking you to enter your
+                entire syllabus before anything works.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal" data-delay="2">
+            <span class="step-n">3</span>
+            <div>
+              <h3>Do one focused session</h3>
+              <p>
+                Start a timer, work, then answer four honest questions: did you finish it, how hard
+                was it, could you do it without help, and what confused you. That is what feeds the
+                planner.
+              </p>
+            </div>
+          </li>
+          <li class="step reveal" data-delay="3">
+            <span class="step-n">4</span>
+            <div>
+              <h3>Let it re-plan around real life</h3>
+              <p>
+                Deadlines approach, days get missed, exams arrive. KadamOne recalculates and tells
+                you what changed and why.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ────────────────────────── FREE VS AI ────────────────────────── -->
+      <section class="section alt" id="pricing">
+        <div class="section-head reveal">
+          <p class="eyebrow">Free &amp; AI</p>
+          <h2>The app is free. AI is optional and never required.</h2>
+          <p class="section-lede">
+            Nothing in the "free forever" list is behind a payment, a trial or a login. The optional
+            hosted tutor is the only thing that ever consumes credits — and when it is unavailable,
+            everything else keeps working exactly the same.
+          </p>
+        </div>
+        <div class="tiers">
+          <article class="tier tier-free reveal">
+            <header>
+              <h3>Free forever</h3>
+              <p class="price">₹0</p>
+              <p class="tier-note">No account. No card. No expiry.</p>
+            </header>
+            <ul class="ticks good">
+              <li>Planner, calendar, reminders</li>
+              <li>Syllabus, subjects, prerequisites</li>
+              <li>Attendance, marks, SGPA &amp; CGPA</li>
+              <li>Projects, milestones, evidence vault</li>
+              <li>Exam mode &amp; holiday recovery</li>
+              <li>Mastery tracking &amp; revision</li>
+              <li>Internship readiness ladder</li>
+              <li>Markdown journal &amp; calculator</li>
+              <li>Tara companion + installed Windows voice</li>
+              <li>Backup, export, portfolio export</li>
+            </ul>
+          </article>
+          <article class="tier tier-ai reveal" data-delay="1">
+            <header>
+              <h3>Kadam AI <span class="tag">optional</span></h3>
+              <p class="price">Credits</p>
+              <p class="tier-note">Only consumed when you ask for generation.</p>
+            </header>
+            <ul class="ticks neutral">
+              <li>Personalised explanations of a topic</li>
+              <li>Generated practice sets</li>
+              <li>Answer review and feedback</li>
+              <li>Adaptive tutoring by performance band</li>
+              <li>Assignment decomposition</li>
+              <li>Mock interviews and code explanation</li>
+            </ul>
+            <p class="tier-foot">
+              There is no "unlimited" claim. If credits run out, the internet drops or the provider
+              fails, the free product is unaffected.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ────────────────────────── PRIVACY ────────────────────────── -->
+      <section class="section" id="privacy">
+        <div class="privacy-wrap">
+          <div class="section-head left reveal">
+            <p class="eyebrow">Privacy</p>
+            <h2>Your studying is nobody else's business.</h2>
+            <p class="section-lede">
+              KadamOne is local-first by construction, not by promise. The core app has no accounts,
+              no analytics and no required network calls — if you unplug the internet, nothing
+              changes.
+            </p>
+          </div>
+          <ul class="privacy-list">
+            <li class="reveal">
+              <strong>Stored on your machine.</strong> Your database lives in your local app-data
+              folder; journals and backups sit in your Documents folder as ordinary files.
+            </li>
+            <li class="reveal" data-delay="1">
+              <strong>No telemetry.</strong> The application does not phone home, count you, or
+              report what you studied.
+            </li>
+            <li class="reveal" data-delay="2">
+              <strong>Nothing sold, nothing trained on.</strong> Student content is never sold and
+              never used to train models without explicit, revocable consent.
+            </li>
+            <li class="reveal" data-delay="3">
+              <strong>Incognito tutoring.</strong> Incognito AI chats are held in memory only — not
+              written to the database, journals, backups or logs.
+            </li>
+            <li class="reveal" data-delay="4">
+              <strong>Honest about the cloud.</strong> When you use hosted AI, that request does
+              leave your machine. We say so plainly rather than implying otherwise.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ────────────────────────── DOWNLOAD ────────────────────────── -->
+      <section class="section alt" id="download">
+        <div class="download-card reveal">
+          <div>
+            <p class="eyebrow">Get KadamOne</p>
+            <h2>Install it in about a minute.</h2>
+            <p class="section-lede">
+              You do not need Git, Node.js, Rust, Python, Visual Studio or developer mode. Download
+              the ZIP, extract it, and double-click the setup file.
+            </p>
+            <div class="dl-grid">
+              <div class="dl-option" data-platform="windows">
+                <span class="dl-os" aria-hidden="true">🪟</span>
+                <div>
+                  <strong>Windows</strong>
+                  <small>≈3 MB installer · Windows 10 &amp; 11</small>
+                </div>
+                <a class="btn btn-primary" href="#" data-download="windows">
+                  Download
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="i">
+                    <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" />
+                  </svg>
+                </a>
+              </div>
+              <div class="dl-option" data-platform="android">
+                <span class="dl-os" aria-hidden="true">🤖</span>
+                <div>
+                  <strong>Android</strong>
+                  <small>≈14 MB APK · Android 8 and later, arm64</small>
+                </div>
+                <a class="btn btn-primary" href="#" data-download="android">
+                  Download
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="i">
+                    <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <p class="dl-meta" data-download-note>
+              Your device is detected automatically — the matching build is highlighted.
+            </p>
+            <p class="dl-note">
+              The installer is not code-signed yet, so Windows SmartScreen may warn you. Verify the
+              published SHA-256 checksum instead of turning off your security software — the
+              included install script checks it for you.
+            </p>
+            <p class="dl-note">
+              The Android build is an APK you install directly, so Android will ask you to allow
+              installs from this source once. It is the same application and the same data model as
+              the desktop build.
+            </p>
+          </div>
+          <div class="dl-steps">
+            <div class="dl-step"><span>1</span> Extract the ZIP</div>
+            <div class="dl-step"><span>2</span> Open the folder</div>
+            <div class="dl-step"><span>3</span> Double-click the setup</div>
+            <div class="dl-step"><span>4</span> Finish onboarding</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ────────────────────────── FAQ ────────────────────────── -->
+      <section class="section" id="faq">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions students actually ask.</h2>
+        </div>
+        <div class="faq">
+          <details class="faq-item reveal">
+            <summary>Is it really free, or is this a trial?</summary>
+            <div class="faq-body">
+              <p>
+                The application is free and does not expire. Planning, calendar, attendance, marks,
+                projects, exam mode, journals, the calculator, mastery tracking, readiness and
+                backups are all free permanently. Only the optional hosted AI tutor consumes
+                credits, because running a language model on a GPU costs real money per request.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Do I need an account?</summary>
+            <div class="faq-body">
+              <p>
+                No. There is no sign-up, no email and no password for the core app. Your data is
+                created on your machine the first time you open it. You would only need an account
+                if you choose to buy AI credits later.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Does it work without internet?</summary>
+            <div class="faq-body">
+              <p>
+                Yes — completely. The planner, calendar, mastery engine, recovery engine, journal
+                and calculator all run locally on your computer. The only feature that needs a
+                connection is the optional AI tutor.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>I'm not in CSE. Is this still for me?</summary>
+            <div class="faq-body">
+              <p>
+                Yes. KadamOne is built for computing and IT education broadly — CSE, IT, AI &amp;
+                ML, Data Science, Cybersecurity, IoT, Cloud, BCA, MCA, B.Sc CS, polytechnic and
+                diploma programmes. It does not assume eight semesters, a fixed grading system or a
+                particular university's subject codes. All of that is configurable.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Does it have my university's syllabus built in?</summary>
+            <div class="faq-body">
+              <p>
+                It ships with editable generic curriculum maps, not a claimed-official syllabus for
+                every Indian university. You add your real subjects and units, and each curriculum
+                pack records its source and verification status. A community-contributed or generic
+                roadmap is never displayed as officially verified — that distinction matters when
+                you are revising for an exam.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What happens if I miss a week?</summary>
+            <div class="faq-body">
+              <p>
+                Nothing is deleted and nothing shames you. Mark the days you were unavailable, and
+                the recovery engine shows exactly how much work was displaced, protects urgent
+                deadlines and prerequisites, moves optional work first, and adds only a capped
+                number of extra minutes per day. If it genuinely cannot fit, it tells you that
+                instead of inventing an impossible schedule.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Will it guarantee me an internship or a job?</summary>
+            <div class="faq-body">
+              <p>
+                No, and it will never claim to. The readiness ladder is explicitly labelled an
+                estimate based on the evidence you have recorded. What KadamOne can do is make the
+                missing evidence visible and give you the next three concrete actions.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Where exactly is my data stored?</summary>
+            <div class="faq-body">
+              <p>
+                Your database is in your local application-data folder, and your journals, backups
+                and exports are plain files under
+                <code>Documents\KadamOne\</code>. You can open, copy or delete them yourself at any
+                time. Uninstalling the app asks before touching your data, and keeps it by default.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Windows warned me about the installer. Is it safe?</summary>
+            <div class="faq-body">
+              <p>
+                That warning appears because the installer is not yet code-signed, which is a
+                certificate we have not purchased — not a detection of anything malicious. The right
+                response is to verify the SHA-256 checksum published alongside the download; the
+                included PowerShell install script does that automatically and refuses to continue
+                on a mismatch. Never disable Windows security to install software.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Is there an Android version?</summary>
+            <div class="faq-body">
+              <p>
+                It is in active development. The application shares one codebase across desktop and
+                mobile, so the planner, journal and calendar behave identically — but we would
+                rather ship it when the offline storage and notification behaviour are properly
+                tested on a real device than announce a date we cannot keep.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What is Tara?</summary>
+            <div class="faq-body">
+              <p>
+                Tara is the in-app companion. She summarises what is genuinely true in your plan —
+                what is left today, what is due, whether your attendance is at risk — using a local
+                Windows voice. She does not generate academic content, never guilts you, and can be
+                muted or switched to text-only permanently.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can I move my data to another computer?</summary>
+            <div class="faq-body">
+              <p>
+                Yes. Export a backup, copy the file across, and restore it on the other machine.
+                Because journals are ordinary Markdown files, they remain readable even without
+                KadamOne installed — which is the point.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ────────────────────────── CLOSING ────────────────────────── -->
+      <section class="closing">
+        <div class="closing-inner reveal">
+          <h2>One clear step, every day.</h2>
+          <p>
+            You do not need a perfect plan. You need the next honest hour — and something that
+            remembers the rest for you.
+          </p>
+          <a class="btn btn-primary btn-lg" href="#download">Download KadamOne</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <div>
+            <strong>KadamOne</strong>
+            <p>A free academic and career planner for Indian computing students.</p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#what">What it is</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Free &amp; AI</a>
+          <a href="#faq">FAQ</a>
+          <a href="#download">Download</a>
+          <a href="./terms.html">Terms of use</a>
+          <a href="./terms.html#licence">Licence</a>
+          <a href="./terms.html#privacy">Privacy notice</a>
+          <a href="./terms.html#refunds">Refunds</a>
+          <a href="./terms.html#disclaimer">Disclaimer</a>
+        </nav>
+      </div>
+      <p class="footer-legal">
+        KadamOne does not guarantee grades, internships or placements. Readiness indicators are
+        estimates based on evidence you record yourself.
+      </p>
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

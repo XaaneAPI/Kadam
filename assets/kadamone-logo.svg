@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="KadamOne">
+  <title>KadamOne</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6b76e8" />
+      <stop offset="1" stop-color="#4853ba" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square with one squared corner, echoing the in-app brand mark. -->
+  <path
+    d="M116 16h280a100 100 0 0 1 100 100v280a100 100 0 0 1-100 100H116A100 100 0 0 1 16 396V116A100 100 0 0 1 116 16Z"
+    fill="url(#bg)"
+  />
+
+  <!-- The "K": an upright stem and a step rising away from it — one clear step. -->
+  <g fill="none" stroke="#ffffff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 132v248" />
+    <path d="M170 268 300 138" />
+    <path d="M222 216l122 164" />
+  </g>
+
+  <!-- The single step, marked complete. -->
+  <circle cx="352" cy="150" r="30" fill="#f5c26b" />
+</svg>

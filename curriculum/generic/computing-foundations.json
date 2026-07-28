@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "generic-computing-foundations-1",
+    "title": "Editable Computing Foundations Roadmap",
+    "programme": "Cross-programme computing foundation",
+    "regulation": "Generic; not an official university syllabus",
+    "version": "1.0.0",
+    "sourceUrl": "https://www.aicte-india.org/education/model-syllabus",
+    "sourceDate": "2026-07-28",
+    "status": "generic_roadmap",
+    "checksum": "pending-release-checksum",
+    "lastReviewedDate": "2026-07-28"
+  },
+  "semesters": [
+    {
+      "number": 1,
+      "subjects": [
+        {
+          "id": "programming-foundations",
+          "name": "Programming Foundations",
+          "code": "GEN-PROG-01",
+          "units": [
+            {
+              "id": "problem-solving",
+              "title": "Problem solving",
+              "topics": [
+                {
+                  "id": "algorithms-first",
+                  "title": "Algorithms, flow and decomposition",
+                  "estimatedMinutes": 180,
+                  "prerequisites": [],
+                  "resources": [
+                    {
+                      "title": "NPTEL course catalogue",
+                      "url": "https://www.nptel.ac.in/courses",
+                      "provider": "NPTEL"
+                    }
+                  ]
+                },
+                {
+                  "id": "program-control",
+                  "title": "Variables, selection and iteration",
+                  "estimatedMinutes": 300,
+                  "prerequisites": ["algorithms-first"],
+                  "resources": [
+                    {
+                      "title": "SWAYAM course catalogue",
+                      "url": "https://swayam.gov.in/explorer",
+                      "provider": "SWAYAM"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "discrete-foundations",
+          "name": "Discrete and Mathematical Foundations",
+          "code": "GEN-MATH-01",
+          "units": [
+            {
+              "id": "logic-sets",
+              "title": "Logic and sets",
+              "topics": [
+                {
+                  "id": "propositional-logic",
+                  "title": "Propositions, truth tables and proof habits",
+                  "estimatedMinutes": 240,
+                  "prerequisites": [],
+                  "resources": [
+                    {
+                      "title": "NPTEL course catalogue",
+                      "url": "https://www.nptel.ac.in/courses",
+                      "provider": "NPTEL"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

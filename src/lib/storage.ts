@@ -1,0 +1,66 @@
+import { defaultData } from "../domain/defaults";
+import type { AppData } from "../domain/types";
+import { desktopInvoke, isDesktop } from "./desktop";
+
+const STORAGE_KEY = "kadamone-v1";
+/** The key used before the product was renamed to KadamOne. */
+const LEGACY_STORAGE_KEY = "kadamone-v1";
+
+export function loadData(): AppData {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw) return structuredClone(defaultData);
+    return mergeSaved(JSON.parse(raw) as Partial<AppData>);
+  } catch {
+    return structuredClone(defaultData);
+  }
+}
+
+/**
+ * Fills in anything a saved file is missing. The profile is merged field by field so a
+ * student upgrading from an older version does not end up with undefined settings.
+ */
+export function mergeSaved(saved: Partial<AppData>): AppData {
+  const base = structuredClone(defaultData);
+  return {
+    ...base,
+    ...saved,
+    version: 2,
+    profile: { ...base.profile, ...(saved.profile ?? {}) },
+    companion: { ...base.companion, ...(saved.companion ?? {}) },
+    aiEntitlement: { ...base.aiEntitlement, ...(saved.aiEntitlement ?? {}) },
+    licence: { ...base.licence, ...(saved.licence ?? {}) }
+  };
+}
+
+export function saveData(data: AppData) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  // The first save after an upgrade completes the move off the old key.
+  localStorage.removeItem(LEGACY_STORAGE_KEY);
+}
+
+/**
+ * Saves a full backup. The desktop webview cannot perform a browser download, so the
+ * desktop build writes the file through Rust and reports where it landed. Returns a
+ * message to show the student, and throws when the backup could not be written.
+ */
+export async function exportData(data: AppData): Promise<string> {
+  const json = JSON.stringify(data, null, 2);
+  if (isDesktop()) {
+    const path = await desktopInvoke<string>("export_backup_file", { json });
+    return `Backup saved to ${path}`;
+  }
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `kadamone-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  anchor.click();
+  URL.revokeObjectURL(url);
+  return "Backup downloaded to your Downloads folder.";
+}
+
+/** Opens one of the application's own folders. Only available in the desktop build. */
+export async function openAppFolder(kind: "data" | "journal" | "backup" | "export") {
+  return desktopInvoke<string>("open_app_folder", { kind });
+}

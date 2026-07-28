@@ -1,0 +1,27 @@
+[package]
+name = "kadamone"
+version = "1.2.0"
+description = "A private, offline-first academic and career planner for Indian computing students"
+authors = ["KadamOne"]
+edition = "2021"
+
+[lib]
+name = "kadamone_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+tauri = { version = "2.11.5", features = [] }
+serde = { version = "1.0.217", features = ["derive"] }
+serde_json = "1.0.134"
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+uuid = { version = "1.11.0", features = ["v4"] }
+chrono = { version = "0.4.39", features = ["serde"] }
+sha2 = "0.10.8"
+zip = { version = "2.2.2", default-features = false, features = ["deflate"] }
+dirs = "5.0.1"
+
+[dev-dependencies]
+tempfile = "3.14.0"

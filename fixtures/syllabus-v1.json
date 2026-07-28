@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "program": "Example only — replace with verified university data",
+  "semester": 1,
+  "subjects": [
+    {
+      "name": "Example Subject",
+      "units": [
+        {
+          "name": "Example Unit",
+          "topics": [
+            {
+              "title": "Example Topic",
+              "estimatedMinutes": 30,
+              "prerequisites": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
