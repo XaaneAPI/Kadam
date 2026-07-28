@@ -1,0 +1,10 @@
+# Only the static site is deployed. These are build outputs and toolchains that would
+# make the upload enormous (src-tauri/target alone runs to gigabytes).
+node_modules
+server/node_modules
+src-tauri/target
+src-tauri/gen
+dist
+releases
+coverage
+*.tsbuildinfo

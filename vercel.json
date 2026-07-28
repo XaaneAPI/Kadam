@@ -1,8 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": null,
-  "outputDirectory": "website",
   "framework": null,
+  "installCommand": "echo \"no install needed\"",
+  "buildCommand": "echo \"static site, nothing to build\"",
+  "outputDirectory": "website",
   "cleanUrls": true,
   "headers": [
     {
@@ -10,11 +11,15 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
-      "source": "/(.*).apk",
+      "source": "/downloads/(.*).apk",
       "headers": [
         { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
         { "key": "Content-Disposition", "value": "attachment" }
       ]
+    },
+    {
+      "source": "/downloads/(.*).zip",
+      "headers": [{ "key": "Content-Disposition", "value": "attachment" }]
     }
   ]
 }
